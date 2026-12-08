@@ -1,4 +1,4 @@
-require('dotenv').config();
+require("dotenv").config();
 
 const development = {
   username: process.env.DB_USER,
@@ -9,4 +9,17 @@ const development = {
   dialect: process.env.DB_DIALECT
 };
 
-module.exports = { development };
+const production = {
+  use_env_variable: "POSTGRES_URL",
+  dialect: "postgres",
+  dialectOptions: {
+    ssl: {
+      rejectUnauthorized: false
+    }
+  }
+};
+
+module.exports = {
+  development,
+  production
+};
