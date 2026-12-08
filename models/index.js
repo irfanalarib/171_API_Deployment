@@ -11,7 +11,6 @@ const config = require(__dirname + '/../config/config.js')[env];
 const db = {};
 
 let sequelize;
-
 if (config.use_env_variable) {
   const connectionUrl = process.env[config.use_env_variable];
   const url = new URL(connectionUrl);
